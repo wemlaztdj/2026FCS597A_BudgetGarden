@@ -109,7 +109,7 @@ class GardenPage(
                     }
 
                     val addFundsButton = row.findViewById<Button>(R.id.add_funds_button)
-                    if (balance >= budget.goalAmount) {
+                    if (budget.goalAmount > 0L && balance >= budget.goalAmount) {
                         addFundsButton.isEnabled = false
                         addFundsButton.setText(R.string.goal_add_funds_reached_button)
                     } else {

@@ -32,6 +32,17 @@
             android:textColor="#617065"
             android:textSize="13sp" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_deposit_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/deposit_edit"
+            android:textAllCaps="false"
+            android:textColor="@color/garden_goal_heading"
+            android:visibility="gone" />
+
     </LinearLayout>
 
     <!-- Transaction amount -->

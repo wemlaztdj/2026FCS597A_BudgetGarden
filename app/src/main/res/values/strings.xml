@@ -154,6 +154,26 @@
     <string name="wallet_load_failed">Could not load wallets.</string>
     <string name="wallet_no_wallets">No active wallets available.</string>
 
+    <string name="deposit_edit">Edit deposit</string>
+    <string name="deposit_edit_accessibility">Edit deposit: %1$s</string>
+    <string name="deposit_wallet">Wallet: %1$s</string>
+    <string name="deposit_close_editor">Close</string>
+    <string name="deposit_remove_posted">Delete deposit</string>
+    <string name="deposit_remove_scheduled">Cancel deposit</string>
+    <string name="deposit_confirm_delete">Delete the %1$s deposit to %2$s? Your wallet and overall funds will be recalculated.</string>
+    <string name="deposit_confirm_cancel">Cancel the %1$s deposit to %2$s scheduled for %3$s?</string>
+    <string name="deposit_saved">Deposit updated.</string>
+    <string name="deposit_moved_recent">Deposit updated and moved to Recent Transactions.</string>
+    <string name="deposit_moved_scheduled">Deposit updated and moved to Scheduled Transactions.</string>
+    <string name="deposit_deleted">Deposit deleted.</string>
+    <string name="deposit_canceled">Scheduled deposit canceled.</string>
+    <string name="deposit_changed">This deposit changed or is unavailable. Close this editor and reopen it from the transaction list.</string>
+    <string name="deposit_load_failed">Could not open this deposit. Reopen the transaction list and try again.</string>
+    <string name="deposit_save_failed">Could not update this deposit. Try again.</string>
+    <string name="deposit_remove_failed">Could not remove this deposit. Try again.</string>
+    <string name="deposit_edit_insufficient">This change would leave the wallet short on a posting date. Try a smaller reduction or an earlier date.</string>
+    <string name="deposit_remove_insufficient">This deposit covers later spending or transfers. Try editing the amount or date instead.</string>
+
     <string name="home_overview">Overview</string>
     <string name="home_view_wallets">View wallets ›</string>
     <string name="home_wallets_title">Your wallets</string>

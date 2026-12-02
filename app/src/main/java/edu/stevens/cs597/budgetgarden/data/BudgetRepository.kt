@@ -2,6 +2,9 @@ package edu.stevens.cs597.budgetgarden.data
 
 import androidx.room.withTransaction
 
+class WalletDepositChangedException : IllegalStateException()
+class WalletDepositInsufficientFundsException : IllegalStateException()
+
 /** Business rules for the two-table demo. All writes are atomic. */
 class BudgetRepository(private val db: AppDatabase) {
     private val dao = db.budgetDao()
@@ -82,6 +85,58 @@ class BudgetRepository(private val db: AppDatabase) {
             "Cannot delete a transaction belonging to an archived budget"
         }
         dao.deleteTransaction(id)
+        verifyBalances()
+    }
+
+    suspend fun updateWalletDeposit(
+        original: BudgetTransaction,
+        amount: Long,
+        postDate: Long,
+        memo: String
+    ) = db.withTransaction {
+        require(amount > 0L) { "Amount must be greater than zero" }
+        val walletId = requireCurrentWalletDeposit(original)
+        val updated = original.copy(amount = amount, postDate = postDate, memo = memo.trim())
+        dao.updateTransaction(updated)
+        verifyWalletAfterDepositChange(walletId, original, updated)
+    }
+
+    suspend fun removeWalletDeposit(
+        original: BudgetTransaction,
+        scheduled: Boolean
+    ) = db.withTransaction {
+        val walletId = requireCurrentWalletDeposit(original)
+        if (scheduled != (original.postDate > System.currentTimeMillis())) {
+            throw WalletDepositChangedException()
+        }
+        dao.deleteTransaction(original.id)
+        verifyWalletAfterDepositChange(walletId, original, updated = null)
+    }
+
+    private suspend fun requireCurrentWalletDeposit(original: BudgetTransaction): Long {
+        if (original.fromBudgetId != null || dao.getTransaction(original.id) != original) {
+            throw WalletDepositChangedException()
+        }
+        val wallet = original.toBudgetId?.let { dao.getBudget(it) }
+        if (wallet == null || wallet.type != "WALLET" || wallet.isArchived) {
+            throw WalletDepositChangedException()
+        }
+        return wallet.id
+    }
+
+    private suspend fun verifyWalletAfterDepositChange(
+        walletId: Long,
+        original: BudgetTransaction,
+        updated: BudgetTransaction?
+    ) {
+        // Check the affected dates, including the original date if its row was removed.
+        for (date in dao.allPostDates() + original.postDate) {
+            if (date < original.postDate) continue
+            val replacement = updated?.takeIf { it.postDate <= date }?.amount ?: 0L
+            if (replacement < original.amount && dao.balanceAt(walletId, date) < 0L) {
+                throw WalletDepositInsufficientFundsException()
+            }
+        }
         verifyBalances()
     }
 

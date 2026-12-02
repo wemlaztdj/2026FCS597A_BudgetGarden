@@ -80,6 +80,9 @@ interface BudgetDao {
     @Query("SELECT * FROM transactions WHERE id = :id LIMIT 1")
     suspend fun getTransaction(id: Long): BudgetTransaction?
 
+    @Update
+    suspend fun updateTransaction(transaction: BudgetTransaction)
+
     @Query("DELETE FROM transactions WHERE id = :id")
     suspend fun deleteTransaction(id: Long)
 
