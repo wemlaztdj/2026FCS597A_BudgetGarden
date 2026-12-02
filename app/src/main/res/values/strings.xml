@@ -33,7 +33,7 @@
     <string name="goal_amount_hint">Target amount in dollars</string>
     <string name="goal_date_prompt">Choose target date</string>
     <string name="goal_description_hint">Description (optional)</string>
-    <string name="save_goal">Save goal</string>
+    <string name="save_goal">Save</string>
     <string name="saving_goal">Saving…</string>
     <string name="goal_created">Savings goal created</string>
     <string name="goal_save_failed">Could not save your goal. Please try again.</string>
@@ -51,6 +51,10 @@
     <string name="garden_empty">No goals yet. Create your first savings goal.</string>
     <string name="garden_load_failed">Could not load your garden. Please reopen this page to try again.</string>
     <string name="garden_goal_amounts">Balance: %1$s\nTarget: %2$s</string>
+    <string name="garden_goal_progress">%1$s funded</string>
+    <string name="garden_goal_no_target">No target set</string>
+    <string name="garden_edit_goal">Edit goal</string>
+    <string name="garden_edit_goal_description">Edit goal: %1$s</string>
     <string name="goal_form_description">Choose a target and a plant for your savings goal.</string>
     <string name="goal_name_placeholder">e.g. A new laptop</string>
     <string name="goal_amount_placeholder">0.00</string>
@@ -89,7 +93,7 @@
     <string name="goal_modify">Edit Goal</string>
     <string name="goal_archive">Archive Goal</string>
     <string name="goal_modify_description">Update your plant\'s details or archive it when you no longer need it.</string>
-    <string name="save_changes">Save Changes</string>
+    <string name="save_changes">Save</string>
     <string name="archive_budget">Archive</string>
     <string name="edit_balance_loading">Current balance: Loading…</string>
     <string name="archive_confirm_title">Archive this?</string>
