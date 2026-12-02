@@ -83,7 +83,8 @@
           android:layout_height="78dp"
           android:contentDescription="@string/water_jug_description"
           android:scaleType="fitCenter"
-          android:src="@drawable/water_jug" />
+          android:scaleX="-1"
+          android:src="@drawable/water_can_upright" />
     </LinearLayout>
 
     <!-- Garden heading and count -->
@@ -129,13 +130,6 @@
         android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="12dp">
-
-      <ImageView
-          android:layout_width="match_parent"
-          android:layout_height="140dp"
-          android:contentDescription="@string/tree_description"
-          android:scaleType="fitCenter"
-          android:src="@drawable/tree" />
 
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="12dp" android:id="@+id/home_garden_container">
         <ImageView android:layout_width="0dp" android:layout_height="80dp" android:layout_weight="1" android:padding="4dp" android:scaleType="fitCenter" android:src="@drawable/yellow_flower" android:contentDescription="@string/yellow_flower_description" />
