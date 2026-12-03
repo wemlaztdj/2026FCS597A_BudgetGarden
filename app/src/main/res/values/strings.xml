@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">Budget Garden</string>
     <string name="home">Home</string>
-    <string name="take_out">Spend Funds</string>
+    <string name="take_out">Quick Spend</string>
     <string name="your_garden">Your Garden</string>
     <string name="fund_details">Fund Details</string>
-    <string name="overall_funds">Overall funds</string>
+    <string name="overall_funds">Total funds</string>
     <string name="sample_total">$0.00</string>
     <string name="sample_leftover">$0.00</string>
-    <string name="leftover">Leftover funds</string>
+    <string name="leftover">Unallocated funds</string>
     <string name="view_details">Recent Transactions</string>
 <!--    <string name="water_date">Next water delivery: Not scheduled</string>-->
     <string name="tree_description">A growing tree representing your savings</string>
@@ -15,7 +15,7 @@
     <string name="sample_note">Plant preview is a sample.</string>
     <string name="withdraw_description">Available funds: $250.00</string>
     <string name="garden_description">Your budgets and savings goals, all in one garden.</string>
-    <string name="details_description">Overall funds: $1,000.00\nLeftover funds: $250.00</string>
+    <string name="details_description">Total funds: $1,000.00\n unallocated funds: $250.00</string>
     <string name="back_home">Back to Home</string>
     <string name="next_water_delivery">Scheduled Transactions</string>
     <string name="yellow_flower_description">Yellow flower</string>
@@ -23,7 +23,7 @@
     <string name="orange_flower_description">Orange flower</string>
     <string name="red_flower_description">Red flower</string>
     <string name="budding_red_flower_description">Budding red flower</string>
-    <string name="water_jug_description">Water jug representing leftover funds</string>
+    <string name="water_jug_description">Water jug representing unallocated funds</string>
     <string name="water_tank_description">Water delivery tank</string>
     <string name="water_pallet_description">Water delivery pallet</string>
     <string name="available_funds_format">Available funds: %1$s</string>
@@ -73,7 +73,7 @@
     <string name="goal_take_out_exceeds">You can take out at most %1$s from this goal.</string>
     <string name="goal_take_out_success">Funds returned to your Wallet.</string>
     <string name="spend_source_label">Spend from</string>
-    <string name="spend_leftover_option">Leftover funds</string>
+    <string name="spend_leftover_option">unallocated funds</string>
     <string name="spend_amount_label">Amount</string>
     <string name="spend_amount_hint">e.g. 25.00</string>
     <string name="spend_memo_label">What was it for? (optional)</string>
