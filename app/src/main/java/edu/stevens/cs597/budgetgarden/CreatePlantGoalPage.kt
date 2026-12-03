@@ -156,12 +156,14 @@ class CreatePlantGoalPage(
             if (date == null) {
                 dateButton.error =
                     root.context.getString(R.string.goal_date_required)
+                dateButton.requestFocusFromTouch()
                 return@setOnClickListener
             }
 
             if (date.isBefore(LocalDate.now())) {
                 dateButton.error =
                     root.context.getString(R.string.goal_date_past)
+                dateButton.requestFocusFromTouch()
                 return@setOnClickListener
             }
 

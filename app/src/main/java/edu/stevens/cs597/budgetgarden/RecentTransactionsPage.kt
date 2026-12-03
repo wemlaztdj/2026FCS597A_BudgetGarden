@@ -54,6 +54,7 @@ class RecentTransactionsPage(
                 val inflater = LayoutInflater.from(root.context)
 
                 // Display transactions.
+                val depositEditor = WalletDepositEditor(root, gardenApp, scope, ::bind)
                 for (transaction in transactions) {
 
                     val row = inflater.inflate(
@@ -65,7 +66,8 @@ class RecentTransactionsPage(
                     // Reuse the shared renderer.
                     TransactionRowRenderer.render(
                         row,
-                        transaction
+                        transaction,
+                        depositEditor::open
                     )
 
                     container.addView(row)

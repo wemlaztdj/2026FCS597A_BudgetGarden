@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
@@ -42,6 +43,28 @@
             android:textColor="@color/garden_goal_body"
             android:textSize="16sp" />
 
+        <TextView
+            android:id="@+id/garden_goal_progress_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/garden_goal_heading"
+            android:textSize="14sp" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/garden_goal_progress_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:importantForAccessibility="no"
+            android:indeterminate="false"
+            android:max="100"
+            app:indicatorColor="@color/garden_goal_accent"
+            app:trackColor="@color/garden_goal_selected"
+            app:trackCornerRadius="2dp"
+            app:trackThickness="4dp" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,5 +97,16 @@
             android:layout_marginTop="8dp"
             android:visibility="gone"
             android:text="@string/goal_spend" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_goal_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:minHeight="48dp"
+            android:text="@string/garden_edit_goal"
+            android:textAllCaps="false"
+            android:textColor="@color/garden_goal_heading" />
     </LinearLayout>
 </LinearLayout>

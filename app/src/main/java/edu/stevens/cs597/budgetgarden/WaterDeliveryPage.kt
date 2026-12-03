@@ -58,6 +58,7 @@ class WaterDeliveryPage(
 
                 // Create one UI row per transaction.
                 val inflater = LayoutInflater.from(root.context)
+                val depositEditor = WalletDepositEditor(root, gardenApp, scope, ::bind)
 
                 for (transaction in transactions) {
                     val row = inflater.inflate(
@@ -66,7 +67,7 @@ class WaterDeliveryPage(
                         false
                     )
 
-                    TransactionRowRenderer.render(row, transaction)
+                    TransactionRowRenderer.render(row, transaction, depositEditor::open)
 
                     container.addView(row)
                 }

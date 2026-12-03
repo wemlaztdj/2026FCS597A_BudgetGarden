@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -14,6 +15,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
+import java.math.RoundingMode
 import java.text.NumberFormat
 import java.util.Locale
 import android.widget.Button
@@ -64,6 +66,7 @@ class GardenPage(
                 }
                 val balances = plants.map { it to dao.balanceAt(it.id, now) }
                 val currency = NumberFormat.getCurrencyInstance(Locale.US)
+                val percent = NumberFormat.getPercentInstance()
                 val inflater = LayoutInflater.from(root.context)
 
                 container.removeAllViews()
@@ -82,8 +85,31 @@ class GardenPage(
                             currency.format(BigDecimal.valueOf(budget.goalAmount, 2))
                         )
 
+                    val progressText = row.findViewById<TextView>(R.id.garden_goal_progress_text)
+                    val progressBar = row.findViewById<ProgressBar>(R.id.garden_goal_progress_bar)
+                    if (budget.goalAmount > 0L) {
+                        // Round down so the card shows 100% only once the target is met.
+                        val funded = BigDecimal.valueOf(balance)
+                            .divide(BigDecimal.valueOf(budget.goalAmount), 2, RoundingMode.DOWN)
+                        progressText.text = root.context.getString(
+                            R.string.garden_goal_progress, percent.format(funded)
+                        )
+                        progressBar.progress = funded.coerceIn(BigDecimal.ZERO, BigDecimal.ONE)
+                            .movePointRight(2).toInt()
+                    } else {
+                        progressText.setText(R.string.garden_goal_no_target)
+                        progressBar.visibility = View.GONE
+                    }
+
+                    row.findViewById<Button>(R.id.edit_goal_button).apply {
+                        contentDescription = root.context.getString(
+                            R.string.garden_edit_goal_description, budget.name
+                        )
+                        setOnClickListener { editBudget(budget.id) }
+                    }
+
                     val addFundsButton = row.findViewById<Button>(R.id.add_funds_button)
-                    if (balance >= budget.goalAmount) {
+                    if (budget.goalAmount > 0L && balance >= budget.goalAmount) {
                         addFundsButton.isEnabled = false
                         addFundsButton.setText(R.string.goal_add_funds_reached_button)
                     } else {

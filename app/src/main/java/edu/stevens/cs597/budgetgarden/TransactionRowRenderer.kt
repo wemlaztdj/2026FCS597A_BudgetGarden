@@ -2,6 +2,7 @@ package edu.stevens.cs597.budgetgarden
 
 import android.graphics.Color
 import android.view.View
+import android.widget.Button
 import android.widget.TextView
 import edu.stevens.cs597.budgetgarden.data.TransactionRow
 import java.math.BigDecimal
@@ -12,7 +13,7 @@ import java.util.Locale
 
 object TransactionRowRenderer {
 
-    fun render(row: View, transaction: TransactionRow) {
+    fun render(row: View, transaction: TransactionRow, onEditDeposit: (Long) -> Unit) {
 
         val title = row.findViewById<TextView>(
             R.id.upcoming_transaction_title
@@ -32,6 +33,16 @@ object TransactionRowRenderer {
                 transaction.fromName == null -> "Income"
                 transaction.toName == null -> "Expense"
                 else -> "Transfer"
+            }
+        }
+
+        if (transaction.fromName == null && transaction.toName != null) {
+            row.findViewById<Button>(R.id.edit_deposit_button).apply {
+                visibility = View.VISIBLE
+                contentDescription = context.getString(
+                    R.string.deposit_edit_accessibility, title.text
+                )
+                setOnClickListener { onEditDeposit(transaction.id) }
             }
         }
 

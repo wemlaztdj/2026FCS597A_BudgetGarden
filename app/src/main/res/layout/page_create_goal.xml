@@ -1,153 +1,176 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/garden_goal_background"
-    android:fillViewport="true"
+    android:orientation="vertical"
     android:theme="@style/ThemeOverlay.Budgetgarden.Goal">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:paddingVertical="24dp">
+        android:paddingVertical="12dp">
 
         <TextView
             style="@style/GardenTitle"
-            android:accessibilityHeading="true"
-            android:text="@string/create_savings_goal" />
-
-        <TextView
-            style="@style/GardenGoalSubtitle"
-            android:layout_marginBottom="8dp"
-            android:text="@string/goal_form_description" />
-
-        <TextView
-            style="@style/GardenGoalFieldLabel"
-            android:labelFor="@id/goal_name_input"
-            android:text="@string/goal_name_hint" />
-
-        <androidx.appcompat.widget.AppCompatEditText
-            android:id="@+id/goal_name_input"
-            style="@style/GardenGoalTextInput"
-            android:hint="@string/goal_name_placeholder"
-            android:imeOptions="actionNext"
-            android:inputType="textCapSentences"
-            android:maxLines="1" />
-
-        <TextView
-            style="@style/GardenGoalFieldLabel"
-            android:labelFor="@id/goal_amount_input"
-            android:text="@string/goal_amount_hint" />
-
-        <androidx.appcompat.widget.AppCompatEditText
-            android:id="@+id/goal_amount_input"
-            style="@style/GardenGoalTextInput"
-            android:hint="@string/goal_amount_placeholder"
-            android:imeOptions="actionNext"
-            android:inputType="numberDecimal"
-            android:maxLines="1" />
-
-        <TextView
-            style="@style/GardenGoalFieldLabel"
-            android:labelFor="@id/goal_date_button"
-            android:text="@string/goal_target_date_label" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/goal_date_button"
-            style="@style/GardenGoalDateButton"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@string/goal_date_prompt" />
-
-        <TextView
-            style="@style/GardenGoalFieldLabel"
-            android:labelFor="@id/goal_description_input"
-            android:text="@string/goal_description_hint" />
-
-        <androidx.appcompat.widget.AppCompatEditText
-            android:id="@+id/goal_description_input"
-            style="@style/GardenGoalTextInput"
-            android:gravity="top|start"
-            android:hint="@string/goal_description_placeholder"
-            android:inputType="textCapSentences|textMultiLine"
-            android:minLines="3" />
-
-        <TextView
-            style="@style/GardenGoalFieldLabel"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
             android:accessibilityHeading="true"
-            android:text="@string/choose_plant" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/garden_plant_picker_background"
-            android:orientation="vertical"
-            android:padding="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/previous_plant_button"
-                    style="@style/GardenGoalPlantButton"
-                    android:layout_width="52dp"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/previous_plant"
-                    android:text="@string/x2039" />
-
-                <ImageView
-                    android:id="@+id/plant_preview"
-                    android:layout_width="0dp"
-                    android:layout_height="140dp"
-                    android:layout_weight="1"
-                    android:contentDescription="@string/yellow_flower_description"
-                    android:importantForAccessibility="no"
-                    android:paddingHorizontal="8dp"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/yellow_flower" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/next_plant_button"
-                    style="@style/GardenGoalPlantButton"
-                    android:layout_width="52dp"
-                    android:layout_height="wrap_content"
-                    android:contentDescription="@string/next_plant"
-                    android:text="@string/x203a" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/plant_name_text"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:accessibilityLiveRegion="polite"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center"
-                android:paddingTop="4dp"
-                android:text="@string/yellow_flower_description"
-                android:textColor="@color/garden_goal_heading"
-                android:textSize="16sp" />
-        </LinearLayout>
+            android:gravity="start"
+            android:padding="0dp"
+            android:text="@string/create_savings_goal"
+            android:textSize="22sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/save_goal_button"
             style="@style/GardenGoalButton"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
             android:text="@string/save_goal" />
+    </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/cancel_goal_button"
-            style="@style/GardenGoalSecondaryButton"
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/cancel_goal_creation" />
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="24dp">
 
-    </LinearLayout>
-</ScrollView>
+            <TextView
+                style="@style/GardenGoalSubtitle"
+                android:layout_marginBottom="8dp"
+                android:text="@string/goal_form_description" />
+
+            <TextView
+                style="@style/GardenGoalFieldLabel"
+                android:labelFor="@id/goal_name_input"
+                android:text="@string/goal_name_hint" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/goal_name_input"
+                style="@style/GardenGoalTextInput"
+                android:hint="@string/goal_name_placeholder"
+                android:imeOptions="actionNext"
+                android:inputType="textCapSentences"
+                android:maxLines="1" />
+
+            <TextView
+                style="@style/GardenGoalFieldLabel"
+                android:labelFor="@id/goal_amount_input"
+                android:text="@string/goal_amount_hint" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/goal_amount_input"
+                style="@style/GardenGoalTextInput"
+                android:hint="@string/goal_amount_placeholder"
+                android:imeOptions="actionNext"
+                android:inputType="numberDecimal"
+                android:maxLines="1" />
+
+            <TextView
+                style="@style/GardenGoalFieldLabel"
+                android:labelFor="@id/goal_date_button"
+                android:text="@string/goal_target_date_label" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/goal_date_button"
+                style="@style/GardenGoalDateButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/goal_date_prompt" />
+
+            <TextView
+                style="@style/GardenGoalFieldLabel"
+                android:labelFor="@id/goal_description_input"
+                android:text="@string/goal_description_hint" />
+
+            <androidx.appcompat.widget.AppCompatEditText
+                android:id="@+id/goal_description_input"
+                style="@style/GardenGoalTextInput"
+                android:gravity="top|start"
+                android:hint="@string/goal_description_placeholder"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="3" />
+
+            <TextView
+                style="@style/GardenGoalFieldLabel"
+                android:accessibilityHeading="true"
+                android:text="@string/choose_plant" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/garden_plant_picker_background"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/previous_plant_button"
+                        style="@style/GardenGoalPlantButton"
+                        android:layout_width="52dp"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/previous_plant"
+                        android:text="@string/x2039" />
+
+                    <ImageView
+                        android:id="@+id/plant_preview"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@string/yellow_flower_description"
+                        android:importantForAccessibility="no"
+                        android:paddingHorizontal="8dp"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/yellow_flower" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/next_plant_button"
+                        style="@style/GardenGoalPlantButton"
+                        android:layout_width="52dp"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/next_plant"
+                        android:text="@string/x203a" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/plant_name_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:paddingTop="4dp"
+                    android:text="@string/yellow_flower_description"
+                    android:textColor="@color/garden_goal_heading"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancel_goal_button"
+                style="@style/GardenGoalSecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/cancel_goal_creation" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
