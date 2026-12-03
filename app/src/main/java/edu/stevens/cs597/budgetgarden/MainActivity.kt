@@ -90,9 +90,14 @@ class MainActivity : AppCompatActivity() {
         val pageView = LayoutInflater.from(this).inflate(layout, container, false)
         container.addView(pageView)
         when (page) {
-            "home" -> HomePage(pageView, gardenApp, scope).bind(::showPage)
+            "home" -> HomePage(pageView, gardenApp, scope).bind(::showPage, ::showUserGuide)
             "garden" -> GardenPage(pageView, gardenApp, scope).bind(::showPage, ::openEditBudget)
-            "withdraw" -> TakeOutFundsPage(pageView, gardenApp, scope).bind(::showPage)
+            "withdraw" -> TakeOutFundsPage(pageView, gardenApp, scope).bind(::showPage) { icon, name ->
+                if (!supportFragmentManager.isStateSaved) {
+                    WiltFlowerDialog.newInstance(icon, name)
+                        .show(supportFragmentManager, "wilt_flower")
+                }
+            }
             "create_goal" -> CreatePlantGoalPage(
                 pageView,
                 createGoalViewModel,
@@ -142,6 +147,14 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(labelId).setTypeface(null, if (isSelected) android.graphics.Typeface.BOLD else android.graphics.Typeface.NORMAL)
                 alpha = 1f
             }
+        }
+    }
+
+    private fun showUserGuide() {
+        if (!supportFragmentManager.isStateSaved &&
+            supportFragmentManager.findFragmentByTag(UserGuideDialog.TAG) == null
+        ) {
+            UserGuideDialog().showNow(supportFragmentManager, UserGuideDialog.TAG)
         }
     }
 

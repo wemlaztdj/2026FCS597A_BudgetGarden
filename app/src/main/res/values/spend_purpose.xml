@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spend_choose_purpose">Choose what this spending is for</string>
+    <string name="spend_other">Other</string>
+    <string name="spend_notes_label">Notes (optional)</string>
+    <string name="spend_wilt_title">Your goal needs care</string>
+    <string name="spend_wilt_message">Money from %1$s was spent on Other. This leaves less saved toward your goal.</string>
+    <string name="spend_wilt_description">Wilting flower for %1$s</string>
+</resources>

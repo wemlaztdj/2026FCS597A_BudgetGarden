@@ -22,7 +22,11 @@ class TakeOutFundsPage(
     private val gardenApp: GardenBudgetApp,
     private val scope: CoroutineScope
 ) {
-    private data class Source(val id: Long, val label: String, val balanceCents: Long) {
+    private data class Source(val id: Long, val label: String, val balanceCents: Long, val icon: String? = null) {
+        override fun toString() = label
+    }
+
+    private data class Purpose(val label: String, val isOther: Boolean = false) {
         override fun toString() = label
     }
 
@@ -31,9 +35,10 @@ class TakeOutFundsPage(
             root.context.getString(R.string.available_funds_format, formattedBalance)
     }
 
-    fun bind(onNavigate: (String) -> Unit) {
+    fun bind(onNavigate: (String) -> Unit, onWilt: (String, String) -> Unit) {
         val context = root.context
         val spinner = root.findViewById<Spinner>(R.id.spend_source_spinner)
+        val purposeSpinner = root.findViewById<Spinner>(R.id.spend_purpose_spinner)
         val amountInput = root.findViewById<EditText>(R.id.spend_amount_input)
         val memoInput = root.findViewById<EditText>(R.id.spend_memo_input)
         val spendButton = root.findViewById<Button>(R.id.spend_button)
@@ -60,7 +65,7 @@ class TakeOutFundsPage(
                 budgets.filter { it.type != "WALLET" }.forEach { goal ->
                     val balance = dao.balanceAt(goal.id, now)
                     if (balance > 0L) {
-                        sources.add(Source(goal.id, goal.name, balance))
+                        sources.add(Source(goal.id, goal.name, balance, goal.icon))
                     }
                 }
 
@@ -70,11 +75,22 @@ class TakeOutFundsPage(
                 adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
                 spinner.adapter = adapter
 
+                fun updatePurposes(source: Source) {
+                    val purposes = mutableListOf<Purpose>()
+                    if (source.icon != null) purposes.add(Purpose(source.label))
+                    purposes.add(Purpose(context.getString(R.string.spend_other), isOther = true))
+                    purposeSpinner.adapter = ArrayAdapter(
+                        context, android.R.layout.simple_spinner_item, purposes
+                    ).apply { setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item) }
+                }
+                sources.firstOrNull()?.let(::updatePurposes)
+
                 spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
                     override fun onItemSelected(
                         parent: AdapterView<*>?, view: View?, position: Int, id: Long
                     ) {
                         renderAvailableFunds(money(sources[position].balanceCents))
+                        updatePurposes(sources[position])
                     }
 
                     override fun onNothingSelected(parent: AdapterView<*>?) = Unit
@@ -91,14 +107,15 @@ class TakeOutFundsPage(
         spendButton.setOnClickListener {
             amountInput.error = null
             val source = spinner.selectedItem as? Source ?: return@setOnClickListener
+            val purpose = purposeSpinner.selectedItem as? Purpose ?: return@setOnClickListener
             val cents = SpendFunds.parseCents(amountInput.text.toString().trim())
             if (cents == null) {
                 amountInput.error = context.getString(R.string.goal_add_funds_invalid)
                 amountInput.requestFocus()
                 return@setOnClickListener
             }
-            val memo = memoInput.text.toString().trim()
-                .ifBlank { context.getString(R.string.spend_default_memo) }
+            val notes = memoInput.text.toString().trim()
+            val memo = if (notes.isBlank()) purpose.label else "${purpose.label}: $notes"
 
             spendButton.isEnabled = false
             scope.launch {
@@ -108,6 +125,9 @@ class TakeOutFundsPage(
                             context, R.string.spend_success, Toast.LENGTH_SHORT
                         ).show()
                         onNavigate("home")
+                        if (purpose.isOther && source.icon != null) {
+                            onWilt(source.icon, source.label)
+                        }
                     }
                     is SpendResult.NotEnough -> {
                         amountInput.error = context.getString(

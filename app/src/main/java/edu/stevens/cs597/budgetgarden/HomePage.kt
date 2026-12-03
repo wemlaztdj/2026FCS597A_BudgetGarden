@@ -17,7 +17,8 @@ class HomePage(
     private val gardenApp: GardenBudgetApp,
     private val scope: CoroutineScope
 ) {
-    fun bind(onNavigate: (String) -> Unit) {
+    fun bind(onNavigate: (String) -> Unit, onShowGuide: () -> Unit) {
+        root.findViewById<View>(R.id.user_guide_button).setOnClickListener { onShowGuide() }
         root.findViewById<View>(R.id.details_button).setOnClickListener { onNavigate("details") }
         root.findViewById<View>(R.id.water_delivery_button).setOnClickListener { onNavigate("water") }
         root.findViewById<View>(R.id.create_goal_button)

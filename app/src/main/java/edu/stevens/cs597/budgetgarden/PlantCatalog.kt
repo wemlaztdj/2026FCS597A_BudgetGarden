@@ -7,6 +7,13 @@ data class PlantAppearance(
 )
 
 object PlantCatalog {
+    fun wiltedDrawable(key: String): Int = when (key) {
+        "pink_flower" -> R.drawable.wilted_pink_flower
+        "orange_flower" -> R.drawable.wilted_orange_flower
+        "red_flower" -> R.drawable.wilted_red_flower
+        else -> R.drawable.wilted_yellow_flower
+    }
+
     val choices = listOf(
         PlantAppearance(
             "yellow_flower", R.drawable.yellow_flower,
