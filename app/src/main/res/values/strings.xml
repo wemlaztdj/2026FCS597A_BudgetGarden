@@ -187,5 +187,8 @@
     <string name="home_transactions">Transactions</string>
     <string name="home_upcoming_subtitle">Upcoming funds and expenses</string>
     <string name="home_recent_subtitle">Your transaction history</string>
+    <string name="goal_detail_back">‹ Back</string>
+    <string name="goal_detail_unavailable">This goal is no longer available.</string>
+    <string name="home_goal_shortcut_description">Open %1$s</string>
 
 </resources>

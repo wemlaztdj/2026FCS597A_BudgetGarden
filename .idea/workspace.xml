@@ -40,6 +40,11 @@
           <theme>@style/Theme.Budgetgarden</theme>
         </config>
       </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/item_home_flower.xml">
+        <config>
+          <theme>@style/Theme.Budgetgarden</theme>
+        </config>
+      </layout>
       <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/item_plant_goal.xml">
         <config>
           <theme>@style/Theme.Budgetgarden</theme>
@@ -80,6 +85,11 @@
           <theme>@style/Theme.Budgetgarden</theme>
         </config>
       </layout>
+      <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/page_goal_detail.xml">
+        <config>
+          <theme>@style/Theme.Budgetgarden</theme>
+        </config>
+      </layout>
       <layout url="file://$PROJECT_DIR$/app/src/main/res/layout/page_home.xml">
         <config>
           <theme>@style/Theme.Budgetgarden</theme>
@@ -111,13 +121,13 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="add water_can_upright.png&#10;update wording on overall, leftover, Spend funds">
+    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="Added a cancel button to Quick Spend.">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/TakeOutFundsPage.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/TakeOutFundsPage.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/page_take_out.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/page_take_out.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/local.properties" beforeDir="false" afterPath="$PROJECT_DIR$/local.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -154,8 +164,9 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Kotlin File" />
-        <option value="layoutResourceFile" />
+        <option value="Class" />
         <option value="Kotlin Class" />
+        <option value="layoutResourceFile" />
       </list>
     </option>
   </component>
@@ -222,6 +233,9 @@
       <recent name="D:\Projects\597\2026FCS597A_BudgetGarden\app\src\main\res\values" />
       <recent name="D:\Projects\597\2026FCS597A_BudgetGarden\app\src\main\res\layout" />
       <recent name="D:\Projects\597\2026FCS597A_BudgetGarden\app\src\main\java\edu\stevens\cs597\budgetgarden\data" />
+    </key>
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="edu.stevens.cs597.budgetgarden" />
     </key>
     <key name="K2MoveDeclarationsDialog.RECENT_PACKAGE_KEY">
       <recent name="edu.stevens.cs597.budgetgarden" />
@@ -327,7 +341,8 @@
     <MESSAGE value="Fix spacing in wallet memo hint text&#10;&#10;Added a space after the colon in `wallet_memo_hint` string resource." />
     <MESSAGE value="Redesign home screen layout and update screen styles&#10;&#10;* Restructured `page_home.xml` with card-based containers, updated balance headers, and redesigned transaction sections.&#10;* Updated `HomePage.kt` click listeners to target the new home wallet card container.&#10;* Added `home_card_background.xml` and `home_outer_background.xml` drawables.&#10;* Repositioned the Add Funds button in `page_wallets.xml` and updated button styling in `page_add_to_wallet.xml` and `goal_styles.xml`.&#10;* Added home page string resources and updated sample balance placeholders." />
     <MESSAGE value="add water_can_upright.png&#10;update wording on overall, leftover, Spend funds" />
-    <option name="LAST_COMMIT_MESSAGE" value="add water_can_upright.png&#10;update wording on overall, leftover, Spend funds" />
+    <MESSAGE value="Added a cancel button to Quick Spend." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added a cancel button to Quick Spend." />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
