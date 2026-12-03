@@ -23,8 +23,21 @@ class MainActivity : AppCompatActivity() {
         application as GardenBudgetApp
     }
     private var selectedBudgetId: Long? = null
+
+    private var editReturnPage = "garden"
+
     private fun openEditBudget(budgetId: Long) {
         selectedBudgetId = budgetId
+        editReturnPage = "garden"
+        showPage("edit_budget")
+    }
+    private fun openGoalDetail(budgetId: Long) {
+        selectedBudgetId = budgetId
+        showPage("goal_detail")
+    }
+    private fun openEditFromDetail(budgetId: Long) {
+        selectedBudgetId = budgetId
+        editReturnPage = "goal_detail"
         showPage("edit_budget")
     }
     private var pageScope: CoroutineScope? = null
@@ -46,7 +59,8 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 when (currentPage) {
-                    "edit_budget" -> showPage("garden")
+                    "edit_budget" -> showPage(editReturnPage)
+                    "goal_detail" -> showPage("home")
                     "add_wallet" -> showPage("wallets")
                     "wallets" -> showPage("home")
                     "home" -> finish()
@@ -58,6 +72,7 @@ class MainActivity : AppCompatActivity() {
         selectedBudgetId = savedInstanceState
             ?.takeIf { it.containsKey("selectedBudgetId") }
             ?.getLong("selectedBudgetId")
+        editReturnPage = savedInstanceState?.getString("editReturn") ?: "garden"
         showPage(currentPage)
     }
 
@@ -83,6 +98,7 @@ class MainActivity : AppCompatActivity() {
             "edit_budget" -> R.layout.page_edit_budget
             "wallets" -> R.layout.page_wallets
             "add_wallet" -> R.layout.page_add_to_wallet
+            "goal_detail" -> R.layout.page_goal_detail
             else -> R.layout.page_home
         }
         val container = findViewById<FrameLayout>(R.id.page_container)
@@ -90,7 +106,17 @@ class MainActivity : AppCompatActivity() {
         val pageView = LayoutInflater.from(this).inflate(layout, container, false)
         container.addView(pageView)
         when (page) {
-            "home" -> HomePage(pageView, gardenApp, scope).bind(::showPage, ::showUserGuide)
+            "home" -> HomePage(pageView, gardenApp, scope)
+                .bind(::showPage, ::showUserGuide, ::openGoalDetail)
+            "goal_detail" -> selectedBudgetId?.let { id ->
+                GoalDetailPage(pageView, gardenApp, scope, id)
+                    .bind(::showPage, ::openEditFromDetail)
+            } ?: showPage("home")
+            "edit_budget" -> selectedBudgetId?.let { budgetId ->
+                EditBudgetPage(pageView, gardenApp, scope, budgetId).bind { target ->
+                    showPage(if (target == "garden") editReturnPage else target)
+                }
+            }
             "garden" -> GardenPage(pageView, gardenApp, scope).bind(::showPage, ::openEditBudget)
             "withdraw" -> TakeOutFundsPage(pageView, gardenApp, scope).bind(::showPage) { icon, name ->
                 if (!supportFragmentManager.isStateSaved) {
@@ -114,11 +140,6 @@ class MainActivity : AppCompatActivity() {
                 gardenApp,
                 scope
             ).bind()
-            "edit_budget" -> selectedBudgetId?.let { budgetId ->
-                EditBudgetPage(
-                    pageView, gardenApp, scope, budgetId
-                ).bind(::showPage)
-            }
             "wallets" -> WalletsPage(
                 pageView,
                 gardenApp,
@@ -160,6 +181,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("page", currentPage)
+        outState.putString("editReturn", editReturnPage)
         selectedBudgetId?.let {
             outState.putLong("selectedBudgetId", it)
         }

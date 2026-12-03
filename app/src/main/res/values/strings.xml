@@ -87,6 +87,7 @@
     <string name="spend_success">Spending recorded.</string>
     <string name="spend_not_enough">You can spend at most %1$s from this source.</string>
     <string name="spend_load_failed">Could not load your funds.</string>
+    <string name="spend_cancel">Cancel</string>
     <string name="goal_spend">Spend</string>
     <string name="goal_spend_title">Spend from %1$s</string>
     <string name="goal_spend_empty_button">Nothing to spend</string>
@@ -186,5 +187,8 @@
     <string name="home_transactions">Transactions</string>
     <string name="home_upcoming_subtitle">Upcoming funds and expenses</string>
     <string name="home_recent_subtitle">Your transaction history</string>
+    <string name="goal_detail_back">‹ Back</string>
+    <string name="goal_detail_unavailable">This goal is no longer available.</string>
+    <string name="home_goal_shortcut_description">Open %1$s</string>
 
 </resources>
