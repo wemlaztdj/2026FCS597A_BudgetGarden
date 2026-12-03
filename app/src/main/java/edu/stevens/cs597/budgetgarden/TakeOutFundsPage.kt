@@ -42,6 +42,7 @@ class TakeOutFundsPage(
         val amountInput = root.findViewById<EditText>(R.id.spend_amount_input)
         val memoInput = root.findViewById<EditText>(R.id.spend_memo_input)
         val spendButton = root.findViewById<Button>(R.id.spend_button)
+        val cancelButton = root.findViewById<Button>(R.id.spend_cancel_button)
 
         spendButton.isEnabled = false
 
@@ -104,6 +105,13 @@ class TakeOutFundsPage(
             }
         }
 
+        cancelButton.setOnClickListener {
+            amountInput.text?.clear()
+            memoInput.text?.clear()
+            amountInput.error = null
+            onNavigate("home")
+        }
+
         spendButton.setOnClickListener {
             amountInput.error = null
             val source = spinner.selectedItem as? Source ?: return@setOnClickListener
@@ -118,6 +126,7 @@ class TakeOutFundsPage(
             val memo = if (notes.isBlank()) purpose.label else "${purpose.label}: $notes"
 
             spendButton.isEnabled = false
+            cancelButton.isEnabled = false
             scope.launch {
                 when (val result = SpendFunds.spend(gardenApp, source.id, cents, memo)) {
                     is SpendResult.Success -> {
@@ -134,12 +143,14 @@ class TakeOutFundsPage(
                             R.string.spend_not_enough, money(result.availableCents)
                         )
                         spendButton.isEnabled = true
+                        cancelButton.isEnabled = true
                     }
                     is SpendResult.Failed -> {
                         Toast.makeText(
                             context, R.string.goal_add_funds_failed, Toast.LENGTH_LONG
                         ).show()
                         spendButton.isEnabled = true
+                        cancelButton.isEnabled = true
                     }
                 }
             }
