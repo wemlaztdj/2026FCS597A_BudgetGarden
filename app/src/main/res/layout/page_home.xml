@@ -1,5 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/garden_goal_background"
@@ -28,6 +29,25 @@
           android:textColor="@color/garden_goal_heading"
           android:textSize="20sp"
           android:textStyle="bold" />
+
+      <com.google.android.material.button.MaterialButton
+          android:id="@+id/user_guide_button"
+          style="@style/Widget.Material3.Button"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginStart="8dp"
+          android:minWidth="100dp"
+          android:minHeight="48dp"
+          android:paddingStart="14dp"
+          android:paddingEnd="14dp"
+          android:text="@string/user_guide_title"
+          android:textColor="@color/white"
+          android:textStyle="bold"
+          android:textSize="14sp"
+          app:backgroundTint="@color/garden_goal_accent"
+          app:cornerRadius="12dp"
+          app:strokeColor="@color/garden_goal_heading"
+          app:strokeWidth="1dp" />
 
     </LinearLayout>
 
