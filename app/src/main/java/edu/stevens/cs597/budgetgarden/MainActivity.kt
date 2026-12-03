@@ -92,7 +92,12 @@ class MainActivity : AppCompatActivity() {
         when (page) {
             "home" -> HomePage(pageView, gardenApp, scope).bind(::showPage, ::showUserGuide)
             "garden" -> GardenPage(pageView, gardenApp, scope).bind(::showPage, ::openEditBudget)
-            "withdraw" -> TakeOutFundsPage(pageView, gardenApp, scope).bind(::showPage)
+            "withdraw" -> TakeOutFundsPage(pageView, gardenApp, scope).bind(::showPage) { icon, name ->
+                if (!supportFragmentManager.isStateSaved) {
+                    WiltFlowerDialog.newInstance(icon, name)
+                        .show(supportFragmentManager, "wilt_flower")
+                }
+            }
             "create_goal" -> CreatePlantGoalPage(
                 pageView,
                 createGoalViewModel,

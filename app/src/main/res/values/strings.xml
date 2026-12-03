@@ -80,7 +80,7 @@
     <string name="spend_leftover_option">unallocated funds</string>
     <string name="spend_amount_label">Amount</string>
     <string name="spend_amount_hint">e.g. 25.00</string>
-    <string name="spend_memo_label">What was it for? (optional)</string>
+    <string name="spend_memo_label">What was it for?</string>
     <string name="spend_memo_hint">e.g. Lunch</string>
     <string name="spend_submit">Spend</string>
     <string name="spend_default_memo">Spent funds</string>

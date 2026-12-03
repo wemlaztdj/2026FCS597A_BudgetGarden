@@ -51,8 +51,19 @@
 
         <TextView
             style="@style/GardenGoalFieldLabel"
-            android:labelFor="@id/spend_memo_input"
+            android:labelFor="@id/spend_purpose_spinner"
             android:text="@string/spend_memo_label" />
+
+        <Spinner
+            android:id="@+id/spend_purpose_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/GardenGoalFieldLabel"
+            android:labelFor="@id/spend_memo_input"
+            android:text="@string/spend_notes_label" />
 
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/spend_memo_input"

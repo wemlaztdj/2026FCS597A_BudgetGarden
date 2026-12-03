@@ -2,7 +2,7 @@
 <resources>
     <string name="user_guide_title">User Guide</string>
     <string name="user_guide_close">Got it</string>
-    <string name="user_guide_message">Grow your savings with Budget Garden!\n\n1. Add money\nTap your wallet on Home, then + Add Funds. Enter an amount and choose when to add it.\n\n2. Create a goal\nTap Create a savings goal. Choose a plant and enter your savings target.\n\n3. Grow your savings\nOpen Your Garden. Tap Add to move wallet money into a goal, or Take out to move it back.\n\n4. Track spending\nOpen Quick Spend. Choose where the money comes from, enter an amount, then tap Spend.\n\n5. Check activity\nOn Home, open Recent Transactions for past activity or Scheduled Transactions for future activity.\n\nUse the bottom buttons to move between pages.</string>
+    <string name="user_guide_message">Grow your savings with Budget Garden!\n\n1. Add money\nTap your wallet on Home, then + Add Funds. Enter an amount and choose when to add it.\n\n2. Create a goal\nTap Create a savings goal. Choose a plant and enter your savings target.\n\n3. Grow your savings\nOpen Your Garden. Tap Add to move wallet money into a goal, or Take out to move it back.\n\n4. Track spending\nOpen Quick Spend. Choose where the money comes from and what it is for, enter an amount, then tap Spend. If you spend from a savings goal and select Other, a popup shows that goal\u0027s wilted flower. Spending from unallocated funds does not wilt a flower.\n\n5. Check activity\nOn Home, open Recent Transactions for past activity or Scheduled Transactions for future activity.\n\nUse the bottom buttons to move between pages.</string>
 </resources>
 
 
