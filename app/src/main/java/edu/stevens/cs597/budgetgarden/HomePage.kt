@@ -54,7 +54,19 @@ class HomePage(
                 }
 
                 renderBalances(money(totalMoney), money(walletBalance))
-                renderGoalShortcuts(budgets.filter { it.type != "WALLET" }, onOpenGoal)
+                val shortcutGoals = budgets
+                    .filter { it.type != "WALLET" }
+                    .filter { goal ->
+                        val balance = dao.balanceAt(goal.id, now)
+                        goal.goalAmount <= 0L || balance < goal.goalAmount
+                    }
+                    .sortedWith(
+                        compareBy<Budget> { it.neededDate ?: Long.MAX_VALUE }
+                            .thenBy { it.id }
+                    )
+
+
+                renderGoalShortcuts(shortcutGoals, onOpenGoal)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

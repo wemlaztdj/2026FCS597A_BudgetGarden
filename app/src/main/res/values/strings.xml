@@ -11,6 +11,7 @@
     <string name="view_details">Recent Transactions</string>
 <!--    <string name="water_date">Next water delivery: Not scheduled</string>-->
     <string name="tree_description">A growing tree representing your savings</string>
+    <string name="Priority_Goals">Priority Goals</string>
     <string name="flowers">🌻   🌷   🌱   🌺</string>
     <string name="sample_note">Plant preview is a sample.</string>
     <string name="withdraw_description">Available funds: $250.00</string>
@@ -180,7 +181,7 @@
     <string name="home_wallets_title">Your wallets</string>
     <string name="home_wallets_empty">No active wallets.</string>
     <string name="home_wallets_error">Could not load wallets.</string>
-    <string name="home_savings_garden">My Savings Garden</string>
+    <string name="home_savings_garden">Goals in Progress</string>
     <string name="home_goal_count">%1$d goals</string>
     <string name="home_goal_count_loading">…</string>
     <string name="home_create_goal">+  Create a savings goal</string>
