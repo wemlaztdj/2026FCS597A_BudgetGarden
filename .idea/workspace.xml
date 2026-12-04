@@ -121,11 +121,10 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="Added a cancel button to Quick Spend.">
+    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`.">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/MainActivity.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
     </list>
@@ -137,7 +136,7 @@
   <component name="ClangdSettings">
     <option name="formatViaClangd" value="false" />
   </component>
-  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\angel\.android\avd\Small_Phone_2.avd]" />
+  <component name="ExecutionTargetManager" SELECTED_TARGET="device_and_snapshot_combo_box_target[LocalEmulator::path=C:\Users\wemlh\.android\avd\Test1.avd]" />
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
       <ProjectState />
@@ -216,7 +215,7 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "com.google.services.firebase.aqiPopupShown": "true",
-    "git-widget-placeholder": "shortcuts-and-quick-spend-cancel",
+    "git-widget-placeholder": "test/heuristic__evaluation",
     "git.auto.fetch.suggestion.counter": "3",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/kelll/AndroidStudioProjects/2026FCS597-A_Assignment6_kotlin",
@@ -342,19 +341,20 @@
     <MESSAGE value="Redesign home screen layout and update screen styles&#10;&#10;* Restructured `page_home.xml` with card-based containers, updated balance headers, and redesigned transaction sections.&#10;* Updated `HomePage.kt` click listeners to target the new home wallet card container.&#10;* Added `home_card_background.xml` and `home_outer_background.xml` drawables.&#10;* Repositioned the Add Funds button in `page_wallets.xml` and updated button styling in `page_add_to_wallet.xml` and `goal_styles.xml`.&#10;* Added home page string resources and updated sample balance placeholders." />
     <MESSAGE value="add water_can_upright.png&#10;update wording on overall, leftover, Spend funds" />
     <MESSAGE value="Added a cancel button to Quick Spend." />
-    <option name="LAST_COMMIT_MESSAGE" value="Added a cancel button to Quick Spend." />
+    <MESSAGE value="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`." />
+    <option name="LAST_COMMIT_MESSAGE" value="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`." />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
       <map>
         <entry key="edu.stevens.cs597.budgetgarden">
           <value>
-            <CheckInfo lastCheckTimestamp="1796228253687" />
+            <CheckInfo lastCheckTimestamp="1796345663588" />
           </value>
         </entry>
         <entry key="edu.stevens.cs597.budgetgarden.test">
           <value>
-            <CheckInfo lastCheckTimestamp="1796228253697" />
+            <CheckInfo lastCheckTimestamp="1796345663588" />
           </value>
         </entry>
       </map>

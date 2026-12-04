@@ -71,7 +71,12 @@ class GardenPage(
 
                 container.removeAllViews()
                 balances.forEach { (budget, balance) ->
-                    val row = inflater.inflate(R.layout.item_plant_goal, container, false)
+                    val row = try {
+                        inflater.inflate(R.layout.item_plant_goal, container, false)
+                    } catch (e: Exception) {
+                        Log.e("GardenPage", "XML inflation failed", e)
+                        throw e
+                    }
                     val appearance = PlantCatalog.fromKey(budget.icon)
                     row.findViewById<ImageView>(R.id.goal_plant_image).apply {
                         setImageResource(appearance.drawableRes)
@@ -155,9 +160,9 @@ class GardenPage(
                     }
 
                     container.addView(row)
-                    row.setOnClickListener {
-                        editBudget(budget.id)
-                    }
+//                    row.setOnClickListener {
+////                        editBudget(budget.id)
+//                    }
                 }
 
                 status.setText(R.string.garden_empty)

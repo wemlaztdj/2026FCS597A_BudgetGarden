@@ -11,6 +11,7 @@
     <string name="view_details">Recent Transactions</string>
 <!--    <string name="water_date">Next water delivery: Not scheduled</string>-->
     <string name="tree_description">A growing tree representing your savings</string>
+    <string name="Priority_Goals">Priority Goals</string>
     <string name="flowers">🌻   🌷   🌱   🌺</string>
     <string name="sample_note">Plant preview is a sample.</string>
     <string name="withdraw_description">Available funds: $250.00</string>
@@ -53,7 +54,7 @@
     <string name="garden_goal_amounts">Balance: %1$s\nTarget: %2$s</string>
     <string name="garden_goal_progress">%1$s funded</string>
     <string name="garden_goal_no_target">No target set</string>
-    <string name="garden_edit_goal">Edit goal</string>
+    <string name="garden_edit_goal">Edit</string>
     <string name="garden_edit_goal_description">Edit goal: %1$s</string>
     <string name="goal_form_description">Choose a target and a plant for your savings goal.</string>
     <string name="goal_name_placeholder">e.g. A new laptop</string>
@@ -68,7 +69,7 @@
     <string name="goal_add_funds_insufficient">Not enough money in your Wallet.</string>
     <string name="goal_add_funds_success">Funds added!</string>
     <string name="goal_add_funds_failed">Could not add funds. Please try again.</string>
-    <string name="goal_add_funds_reached_button">Goal reached</string>
+    <string name="goal_add_funds_reached_button">Goal met</string>
     <string name="goal_add_funds_reached_message">This goal has already reached its target.</string>
     <string name="goal_take_out">Take out</string>
     <string name="goal_take_out_title">Take out funds from %1$s</string>
@@ -155,7 +156,7 @@
     <string name="wallet_load_failed">Could not load wallets.</string>
     <string name="wallet_no_wallets">No active wallets available.</string>
 
-    <string name="deposit_edit">Edit deposit</string>
+    <string name="deposit_edit">Edit</string>
     <string name="deposit_edit_accessibility">Edit deposit: %1$s</string>
     <string name="deposit_wallet">Wallet: %1$s</string>
     <string name="deposit_close_editor">Close</string>
@@ -180,7 +181,7 @@
     <string name="home_wallets_title">Your wallets</string>
     <string name="home_wallets_empty">No active wallets.</string>
     <string name="home_wallets_error">Could not load wallets.</string>
-    <string name="home_savings_garden">My Savings Garden</string>
+    <string name="home_savings_garden">Goals in Progress</string>
     <string name="home_goal_count">%1$d goals</string>
     <string name="home_goal_count_loading">…</string>
     <string name="home_create_goal">+  Create a savings goal</string>
