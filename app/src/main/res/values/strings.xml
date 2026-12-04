@@ -61,21 +61,21 @@
     <string name="goal_amount_placeholder">0.00</string>
     <string name="goal_description_placeholder">What are you saving for?</string>
     <string name="goal_target_date_label">Target date</string>
-    <string name="goal_add_funds">Add</string>
-    <string name="goal_add_funds_title">Add funds to %1$s</string>
+    <string name="goal_add_funds">Allocate Funds</string>
+    <string name="goal_add_funds_title">Allocate funds to %1$s</string>
     <string name="goal_add_funds_hint">Amount (e.g. 25.00)</string>
-    <string name="goal_add_funds_confirm">Add</string>
+    <string name="goal_add_funds_confirm">Allocate Funds</string>
     <string name="goal_add_funds_invalid">Enter an amount above $0 with up to 2 decimal places.</string>
     <string name="goal_add_funds_insufficient">Not enough money in your Wallet.</string>
     <string name="goal_add_funds_success">Funds added!</string>
-    <string name="goal_add_funds_failed">Could not add funds. Please try again.</string>
-    <string name="goal_add_funds_reached_button">Goal met</string>
+    <string name="goal_add_funds_failed">Could not Allocate funds. Please try again.</string>
+    <string name="goal_add_funds_reached_button">Goal reached</string>
     <string name="goal_add_funds_reached_message">This goal has already reached its target.</string>
-    <string name="goal_take_out">Take out</string>
-    <string name="goal_take_out_title">Take out funds from %1$s</string>
-    <string name="goal_take_out_confirm">Take out</string>
-    <string name="goal_take_out_empty_button">Nothing to take out</string>
-    <string name="goal_take_out_exceeds">You can take out at most %1$s from this goal.</string>
+    <string name="goal_take_out">Return Funds</string>
+    <string name="goal_take_out_title">Return funds from %1$s</string>
+    <string name="goal_take_out_confirm">Return funds</string>
+    <string name="goal_take_out_empty_button">Nothing to return</string>
+    <string name="goal_take_out_exceeds">You can return to wallet at most %1$s from this goal.</string>
     <string name="goal_take_out_success">Funds returned to your Wallet.</string>
     <string name="spend_source_label">Spend from</string>
     <string name="spend_leftover_option">unallocated funds</string>
@@ -141,7 +141,7 @@
     <string name="wallet_memo_hint">Example: paycheck</string>
 
     <!-- Buttons -->
-    <string name="wallet_add_submit">Add Funds</string>
+    <string name="wallet_add_submit">Allocate Funds</string>
     <string name="wallet_add_cancel">Cancel</string>
 
     <!-- Validation Messages -->
