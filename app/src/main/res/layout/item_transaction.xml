@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
-    android:gravity="center_vertical"
+    android:gravity="top"
     android:paddingTop="12dp"
     android:paddingBottom="12dp"
     android:paddingHorizontal="8dp">
 
-    <!-- Transaction information -->
+    <!-- Left: Transaction information -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -32,26 +33,47 @@
             android:textColor="#617065"
             android:textSize="13sp" />
 
+    </LinearLayout>
+
+    <!-- Right: Edit button and transaction amount -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical"
+        android:gravity="end">
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/edit_deposit_button"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="48dp"
+            android:layout_height="24dp"
+            android:layout_gravity="end"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            android:gravity="center"
             android:text="@string/deposit_edit"
+            android:textSize="14sp"
             android:textAllCaps="false"
             android:textColor="@color/garden_goal_heading"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:icon="@drawable/ic_edit"
+            app:iconSize="16dp"
+            app:iconPadding="4dp"
+            app:iconGravity="textStart"
+            app:iconTint="@color/garden_goal_heading" />
+
+        <TextView
+            android:id="@+id/upcoming_transaction_amount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="16sp"
+            android:textStyle="bold" />
 
     </LinearLayout>
-
-    <!-- Transaction amount -->
-    <TextView
-        android:id="@+id/upcoming_transaction_amount"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:textSize="16sp"
-        android:textStyle="bold" />
 
 </LinearLayout>

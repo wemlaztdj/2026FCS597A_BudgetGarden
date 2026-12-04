@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -10,14 +11,48 @@
     android:orientation="horizontal"
     android:padding="16dp">
 
-    <ImageView
-        android:id="@+id/goal_plant_image"
+    <!-- Left: Plant image and Edit button -->
+    <LinearLayout
         android:layout_width="80dp"
-        android:layout_height="100dp"
-        android:contentDescription="@string/yellow_flower_description"
-        android:scaleType="fitCenter"
-        android:src="@drawable/yellow_flower" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal">
 
+        <!-- Plant image -->
+        <ImageView
+            android:id="@+id/goal_plant_image"
+            android:layout_width="80dp"
+            android:layout_height="100dp"
+            android:contentDescription="@string/yellow_flower_description"
+            android:scaleType="fitCenter"
+            android:src="@drawable/yellow_flower" />
+
+        <!-- Edit button under the plant -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit_goal_button"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minWidth="0dp"
+            android:minHeight="48dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            android:gravity="center"
+            android:text="@string/garden_edit_goal"
+            android:textSize="14sp"
+            android:textAllCaps="false"
+            android:textColor="@color/garden_goal_heading"
+            app:icon="@drawable/ic_edit"
+            app:iconSize="16dp"
+            app:iconPadding="4dp"
+            app:iconGravity="textStart"
+            app:iconTint="@color/garden_goal_heading" />
+
+    </LinearLayout>
+
+    <!-- Right: Goal information -->
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -26,6 +61,7 @@
         android:paddingStart="12dp"
         android:paddingEnd="0dp">
 
+        <!-- Goal title -->
         <TextView
             android:id="@+id/garden_goal_name"
             android:layout_width="match_parent"
@@ -34,6 +70,7 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <!-- Balance and target -->
         <TextView
             android:id="@+id/garden_goal_amounts"
             android:layout_width="match_parent"
@@ -43,6 +80,7 @@
             android:textColor="@color/garden_goal_body"
             android:textSize="16sp" />
 
+        <!-- Goal progress percentage -->
         <TextView
             android:id="@+id/garden_goal_progress_text"
             android:layout_width="match_parent"
@@ -52,6 +90,7 @@
             android:textColor="@color/garden_goal_heading"
             android:textSize="14sp" />
 
+        <!-- Goal progress bar -->
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/garden_goal_progress_bar"
             android:layout_width="match_parent"
@@ -65,6 +104,7 @@
             app:trackCornerRadius="2dp"
             app:trackThickness="4dp" />
 
+        <!-- Add and Take out buttons -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -88,7 +128,10 @@
                 android:layout_weight="1"
                 android:visibility="gone"
                 android:text="@string/goal_take_out" />
+
         </LinearLayout>
+
+        <!-- Spend button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/spend_funds_button"
             style="@style/GardenGoalButton"
@@ -98,15 +141,6 @@
             android:visibility="gone"
             android:text="@string/goal_spend" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/edit_goal_button"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end"
-            android:minHeight="48dp"
-            android:text="@string/garden_edit_goal"
-            android:textAllCaps="false"
-            android:textColor="@color/garden_goal_heading" />
     </LinearLayout>
+
 </LinearLayout>
