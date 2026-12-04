@@ -121,11 +121,11 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`.">
+    <list default="true" id="1aa8a723-4646-4aae-b179-1f75e75ef667" name="Changes" comment="Filter and sort home page goal shortcuts&#10;&#10;- Filter home page goal shortcuts to display only in-progress (incomplete) goals.&#10;- Sort shortcut goals by target date (`neededDate`) and budget ID.&#10;- Update home page string resources to label goals section as &quot;Goals in Progress&quot;.">
       <change beforePath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/buildOutputCleanup/buildOutputCleanup.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/deploymentTargetSelector.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/edu/stevens/cs597/budgetgarden/HomePage.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/page_home.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/src/main/res/layout/item_plant_goal.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/layout/item_plant_goal.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/res/values/strings.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -190,7 +190,7 @@
   }
 }</component>
   <component name="ProblemsViewState">
-    <option name="selectedTabId" value="ProjectErrors" />
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 6,
@@ -342,7 +342,8 @@
     <MESSAGE value="add water_can_upright.png&#10;update wording on overall, leftover, Spend funds" />
     <MESSAGE value="Added a cancel button to Quick Spend." />
     <MESSAGE value="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`." />
-    <option name="LAST_COMMIT_MESSAGE" value="Update edit button layouts and icons for goals and transactions&#10;&#10;Added an `ic_edit` vector asset and updated `item_plant_goal` and `item_transaction` layouts to include the icon and reposition edit buttons. Updated related string resources to simplify button text and added error logging for view inflation in `GardenPage`." />
+    <MESSAGE value="Filter and sort home page goal shortcuts&#10;&#10;- Filter home page goal shortcuts to display only in-progress (incomplete) goals.&#10;- Sort shortcut goals by target date (`neededDate`) and budget ID.&#10;- Update home page string resources to label goals section as &quot;Goals in Progress&quot;." />
+    <option name="LAST_COMMIT_MESSAGE" value="Filter and sort home page goal shortcuts&#10;&#10;- Filter home page goal shortcuts to display only in-progress (incomplete) goals.&#10;- Sort shortcut goals by target date (`neededDate`) and budget ID.&#10;- Update home page string resources to label goals section as &quot;Goals in Progress&quot;." />
   </component>
   <component name="play_dynamic_filters_status">
     <option name="appIdToCheckInfo">
